@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,9 +22,11 @@
         <div class="container nav-container">
             <a href="../index.html" class="logo">PRINT<span class="accent-text">PRO</span></a>
             
-                <button class="hamburger" onclick="toggleMenu(this)" aria-label="Toggle Menu">
-                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-                </button>
+            <button type="button" class="hamburger" onclick="toggleMenu(this)" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">Home</a></li>
@@ -120,10 +122,10 @@
             <div class="footer-grid">
                 <section>
                     <div class="logo">PRINT<span class="accent-text">PRO</span></div>
-                    <p>High-precision physical media delivered with emerald-standard care.</p>
+                    <p>Local printing in Dundee with clear pricing, careful quality checks, and reliable turnaround.</p>
                 </section>
                 <nav aria-label="Footer Links">
-                    <h4>Quick Links</h4>
+                    <h4>Pages</h4>
                     <ul class="footer-links">
                         <li><a href="../index.html">Home</a></li>
                         <li><a href="services.html">Services</a></li>
@@ -137,12 +139,12 @@
                     <address style="font-style: normal; font-size: 0.9rem; color: var(--text-muted);">
                         Dundee Design District, Scotland<br>
                         Email: <a href="mailto:hello@printpro.com" class="footer-link">hello@printpro.com</a><br>
-                        Phone: <a href="tel:+441234567890" class="footer-link">01234 567890</a>
+                        Phone: <a href="tel:+441382123456" class="footer-link">01382 123456</a>
                     </address>
                 </section>
             </div>
             <div class="copyright">
-                <p>&copy; 2026 PrintPro Solutions. All rights reserved.</p>
+                <p>&copy; 2026 PrintPro. Dundee, Scotland.</p>
             </div>
         </div>
     </footer>

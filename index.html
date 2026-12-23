@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <title>PrintPro | Professional Custom Printing & Business Branding</title>
-    <meta name="description" content="High-quality printing services including business cards, banners, and custom apparel. Precision emerald-standard printing with 24hr turnaround.">
+    <meta name="description" content="Local printing services in Dundee including business cards, banners, and custom apparel. Clear pricing and 24 hour turnaround.">
     <meta name="keywords" content="printing services, custom business cards, banner printing, emerald print shop, Dundee printing">
     
     <link rel="stylesheet" href="css/styles.css">
@@ -26,11 +26,13 @@
                 PRINT<span class="accent-text">PRO</span>
             </a>
             
-                <button class="hamburger" onclick="toggleMenu(this)" aria-label="Toggle Menu">
-                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-                </button>
+            <button type="button" class="hamburger" onclick="toggleMenu(this)" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
 
-            <ul class="nav-links"id="navLinks">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="pages/services.html">Services</a></li>
                 <li><a href="pages/portfolio.html">Portfolio</a></li>
@@ -43,15 +45,15 @@
     <main id="main-content">
         <header class="hero-tech">
             <div class="container">
-                <div class="status-badge" role="status">
-                    <span class="dot" aria-hidden="true"></span> 
-                    System Ready: Next-Day Dispatch Available
-                </div>
-                <h1>Precision Printing <br><span class="gradient-text">Redefined for 2026.</span></h1>
-                <p>From local startups to global enterprises, we provide high-fidelity printing solutions with emerald-standard precision and industry-leading speed.</p>
+                <p class="hero-status">
+                    <span class="hero-status__dot" aria-hidden="true"></span>
+                    Next-Day Dispatch Available
+                </p>
+                <h1>Local Printing <br><span class="gradient-text">Done Properly.</span></h1>
+                <p>From Dundee startups to established local businesses, we produce sharp, reliable print with honest pricing and quick turnaround.</p>
                 <div class="hero-btns">
-                    <a href="contact.html" class="btn-main">Start Your Project</a>
-                    <a href="services.html" class="btn-outline">Browse All Products</a>
+                    <a href="pages/contact.html" class="btn-main">Start Your Project</a>
+                    <a href="pages/services.html" class="btn-outline">Browse All Products</a>
                 </div>
             </div>
         </header>
@@ -99,34 +101,38 @@
             </div>
         </section>
 
-        <div class="card-grid">
-            <article class="info-card">
-                <div class="card-image-wrapper">
-                    <img src="images/luxurybusinesscards.png" alt="Premium business cards">
-                </div>
-                <h3>Business Branding</h3>
-                <p>Elevate your corporate identity with premium business cards and stationery.</p>
-                <a href="services.html#branding" class="text-link">Explore Branding &rarr;</a>
-            </article>
+        <section class="services-preview services-products" aria-label="Featured Print Services">
+            <div class="container">
+                <div class="card-grid">
+                    <article class="info-card">
+                        <div class="card-image-wrapper">
+                            <img src="images/luxurybusinesscards.png" alt="Stack of black matte business cards with emerald green foil lettering and painted edges">
+                        </div>
+                        <h3>Business Branding</h3>
+                        <p>Thick, cleanly cut business cards, letterheads, and compliment slips printed for everyday business use.</p>
+                        <a href="pages/services.html" class="text-link">Explore Branding &rarr;</a>
+                    </article>
 
-            <article class="info-card">
-                <div class="card-image-wrapper">
-                    <img src="images/vinylboards.png" alt="Large format banners">
-                </div>
-                <h3>Large Format</h3>
-                <p>Durable vinyl banners and trade show displays designed for maximum visibility.</p>
-                <a href="services.html#large-format" class="text-link">Explore Banners &rarr;</a>
-            </article>
+                    <article class="info-card">
+                        <div class="card-image-wrapper">
+                            <img src="images/vinylboards.png" alt="Large outdoor vinyl banner for Tayside Sparkle Cleaning mounted on railings by the Dundee waterfront">
+                        </div>
+                        <h3>Large Format</h3>
+                        <p>Durable vinyl banners and display boards printed for outdoor visibility and local events.</p>
+                        <a href="pages/services.html" class="text-link">Explore Banners &rarr;</a>
+                    </article>
 
-            <article class="info-card">
-                <div class="card-image-wrapper">
-                    <img src="images/customapparel.png" alt="Custom apparel printing">
+                    <article class="info-card">
+                        <div class="card-image-wrapper">
+                            <img src="images/customapparel.png" alt="Two staff members wearing white embroidered Dundee Dry Goods polo shirts outside V&amp;A Dundee">
+                        </div>
+                        <h3>Custom Apparel</h3>
+                        <p>Clean screen printing and embroidery for staff uniforms, clubs, and local events.</p>
+                        <a href="pages/services.html" class="text-link">Explore Apparel &rarr;</a>
+                    </article>
                 </div>
-                <h3>Custom Apparel</h3>
-                <p>High-quality screen printing and embroidery for workwear and events.</p>
-                <a href="services.html#apparel" class="text-link">Explore Apparel &rarr;</a>
-            </article>
-        </div>
+            </div>
+        </section>
 
         <section class="cta-banner" aria-label="Customer Review">
             <div class="container">
@@ -145,8 +151,11 @@
                     <h3 id="newsletter-title">Join the <span class="gradient-text">PrintPro Insider</span></h3>
                     <p>Get a 10% discount on your first order and our free 'Print Ready' guide.</p>
                     <form class="newsletter-form">
-                        <input type="email" placeholder="Enter your email" aria-label="Email address" required>
-                        <button type="submit" class="btn-main">Claim Discount</button>
+                        <label for="newsletter-email" class="newsletter-label">Email address</label>
+                        <div class="newsletter-controls">
+                            <input id="newsletter-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+                            <button type="submit" class="btn-main">Claim Discount</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -158,11 +167,11 @@
             <div class="footer-grid">
                 <section>
                     <div class="logo">PRINT<span class="accent-text">PRO</span></div>
-                    <p>Your partner in high-precision physical media. Delivering excellence with emerald-standard practices.</p>
+                    <p>Local printing in Dundee with clear pricing, careful quality checks, and reliable turnaround.</p>
                 </section>
                 
                 <nav aria-label="Footer Navigation">
-                    <h4>Resources</h4>
+                    <h4>Pages</h4>
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
                         <li><a href="pages/services.html">Services</a></li>
@@ -177,13 +186,13 @@
                     <address style="font-style: normal; font-size: 0.9rem;">
                         Dundee Design District, Scotland<br>
                         Email: <a href="mailto:hello@printpro.com" class="footer-link">hello@printpro.com</a><br>
-                        Phone: <a href="tel:+441234567890" class="footer-link">01234 567890</a>
+                        Phone: <a href="tel:+441382123456" class="footer-link">01382 123456</a>
                     </address>
                 </section>
             </div>
             
             <div class="copyright">
-                <p>&copy; 2026 PrintPro Solutions. All rights reserved. <a href="privacy.html" class="footer-link" >Privacy Policy</a></p>
+                <p>&copy; 2026 PrintPro. Dundee, Scotland.</p>
             </div>
         </div>
     </footer>

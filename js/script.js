@@ -2,32 +2,57 @@ document.addEventListener('DOMContentLoaded', () => {
     
     /* --- 1. GLOBAL: STICKY NAVBAR EFFECT --- */
     const mainNav = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 20) {
-            mainNav.classList.add('nav-scrolled');
-        } else {
-            mainNav.classList.remove('nav-scrolled');
-        }
-    });
+    if (mainNav) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                mainNav.classList.add('nav-scrolled');
+            } else {
+                mainNav.classList.remove('nav-scrolled');
+            }
+        });
+    }
 
-    // --- 1. Navigation & Mobile Menu ---
+    // --- 2. Navigation & Accessible Mobile Menu ---
     const navLinks = document.getElementById('navLinks');
-    const navbar = document.querySelector('.navbar');
     const hamburger = document.querySelector('.hamburger');
 
-    // Toggle menu function
+    const closeMenu = (restoreFocus = false) => {
+        if (!navLinks) return;
+        const wasOpen = navLinks.classList.contains('open');
+        navLinks.classList.remove('open');
+        if (hamburger) {
+            hamburger.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            if (restoreFocus && wasOpen) {
+                hamburger.focus();
+            }
+        }
+    };
+
     window.toggleMenu = (btn) => {
+        if (!navLinks) return;
         const isOpen = navLinks.classList.toggle('open');
-        btn.classList.toggle('active');
-        btn.setAttribute('aria-expanded', isOpen);
+        btn.classList.toggle('active', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
     };
 
     // Close mobile menu when a link is clicked
     document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            if (hamburger) hamburger.classList.remove('active');
-        });
+        link.addEventListener('click', () => closeMenu(false));
+    });
+
+    // Close mobile menu on Escape key and return focus to toggle button
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMenu(true);
+        }
+    });
+
+    // Close mobile menu when clicking outside the navbar
+    document.addEventListener('click', (e) => {
+        if (mainNav && navLinks && navLinks.classList.contains('open') && !mainNav.contains(e.target)) {
+            closeMenu(false);
+        }
     });
 
     /* --- 3. PAGE 1: SCROLL REVEAL ANIMATION --- */
